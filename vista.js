@@ -59,7 +59,14 @@ const traducciones = {
                 "Aprendizaje continuo"
             ]
         },
-        menu: ["Inicio", "Sobre mí", "Formación académica", "Habilidades técnicas", "Proyectos", "Diplomas", "Mis intereses"],
+        recomendaciones: {
+            titulo: "Recomendaciones",
+            texto: "\"Fue mi alumno durante su formación profesional en la carrera Ingeniería en Sistemas y Redes Informáticas. Durante el tiempo que tuve la oportunidad de conocerlo, demostró ser un estudiante disciplinado, comprometido con su desarrollo académico y con un interés genuino por el estudio, con un excelente dominio de herramientas tecnológicas. Además, posee una actitud colaborativa, una ética de trabajo destacable y una gran disposición para aprender de manera continua, adaptándose con facilidad a nuevos entornos tecnológicos. Quedo a su disposición para ampliar cualquier información adicional que se requiera.\"",
+            autor: "Ozmaro Parada",
+            cargo: "Docente Ingeniero en UGB",
+            fecha: "18 de junio de 2026"
+        },
+        menu: ["Inicio", "Sobre mí", "Formación académica", "Habilidades técnicas", "Proyectos", "Diplomas", "Mis intereses", "Recomendaciones"],
         cv: "Descargar CV",
         github: "GitHub",
         linkedin: "LinkedIn",
@@ -123,7 +130,14 @@ const traducciones = {
                 "Continuous Learning"
             ]
         },
-        menu: ["Home", "About me", "Academic background", "Technical skills", "Projects", "Diplomas", "My interests"],
+        recomendaciones: {
+            titulo: "Recommendations",
+            texto: "\"He was my student during his professional training in Systems and Computer Networks Engineering. During the time I had the opportunity to know him, he proved to be a disciplined student, committed to his academic development and with a genuine interest in learning, with an excellent command of technological tools. In addition, he has a collaborative attitude, outstanding work ethics and a great willingness to continuously learn, easily adapting to new technological environments. I am at your disposal to provide any additional information that may be required.\"",
+            autor: "Ozmaro Parada",
+            cargo: "Professor Engineer at UGB",
+            fecha: "June 18, 2026"
+        },
+        menu: ["Home", "About me", "Academic background", "Technical skills", "Projects", "Diplomas", "My interests", "Recommendations"],
         cv: "Download CV",
         github: "GitHub",
         linkedin: "LinkedIn",
@@ -133,6 +147,17 @@ const traducciones = {
 
 function cambiarIdioma(idioma) {
     const t = traducciones[idioma];
+
+    // Actualizar href del CV según idioma (al inicio por seguridad)
+    const enlaceCV = document.querySelector('.iconosSociales a[title="Descargar CV"]');
+    if (enlaceCV) {
+        if (idioma === 'en') {
+            enlaceCV.setAttribute('href', 'curriculum/Developer - Josue Morales(ingles).pdf');
+        } else {
+            enlaceCV.setAttribute('href', 'curriculum/Developer - Josue Morales.pdf');
+        }
+    }
+
     // Menú principal
     document.querySelectorAll('.menuPrincipal ul li a').forEach((el, i) => {
         el.textContent = t.menu[i];
@@ -184,6 +209,13 @@ function cambiarIdioma(idioma) {
         el.textContent = t.intereses.cards[i];
     });
 
+    // Recomendaciones
+    document.querySelector('#recomendaciones h2').textContent = t.recomendaciones.titulo;
+    document.querySelector('.recomendacion-texto').textContent = t.recomendaciones.texto;
+    document.querySelector('.recomendacion-autor strong').textContent = t.recomendaciones.autor;
+    document.querySelector('.recomendacion-autor span:first-child').textContent = t.recomendaciones.cargo;
+    document.querySelector('.recomendacion-fecha').textContent = t.recomendaciones.fecha;
+
     // Footer: CV, GitHub, LinkedIn, Contacto
     document.querySelector('.descargaCV').textContent = t.cv;
     document.querySelector('.github').textContent = t.github;
@@ -226,9 +258,10 @@ window.addEventListener("scroll", () => {
 
     sections.forEach(section => {
         const sectionTop = section.offsetTop;
-        const sectionHeight = section.clientHeight;
+        const sectionBottom = sectionTop + section.offsetHeight;
+        const scrollPos = window.scrollY + 80;
 
-        if (pageYOffset >= sectionTop - sectionHeight / 3) {
+        if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
             current = section.getAttribute("id");
         }
     });
@@ -238,6 +271,14 @@ window.addEventListener("scroll", () => {
         if (link.getAttribute("href") === "#" + current) {
             link.classList.add("active");
         }
+    });
+});
+
+// Click en enlaces del menú - marcar como activo inmediatamente
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navLinks.forEach(l => l.classList.remove('active'));
+        link.classList.add('active');
     });
 });
 

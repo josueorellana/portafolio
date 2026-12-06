@@ -455,6 +455,59 @@ body {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
+/* Recomendaciones */
+.cards-recomendaciones {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    margin-top: 30px;
+}
+
+.card-recomendacion {
+    background: #f1f5f9;
+    border-radius: 16px;
+    box-shadow: 0 2px 12px rgba(30,41,59,0.07);
+    padding: 28px 32px;
+    max-width: 750px;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card-recomendacion:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 24px rgba(56,189,248,0.13);
+}
+
+.recomendacion-texto {
+    font-style: italic;
+    color: #334155;
+    line-height: 1.8;
+    font-size: 1rem;
+}
+
+.recomendacion-autor {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #cbd5e1;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.recomendacion-autor strong {
+    color: #2563eb;
+    font-size: 1.05rem;
+}
+
+.recomendacion-autor span {
+    color: #64748b;
+    font-size: 0.9rem;
+}
+
+.recomendacion-fecha {
+    font-size: 0.8rem;
+    color: #94a3b8;
+}
+
 /* MODO OSCURO (Contenido) */
 .contenido.dark-mode {
     background-color: #0f172a;
@@ -477,6 +530,26 @@ body {
 
 .contenido.dark-mode .seccion h1 {
     color: white;
+}
+
+.contenido.dark-mode .card-recomendacion {
+    background: #1e293b;
+}
+
+.contenido.dark-mode .recomendacion-texto {
+    color: #e2e8f0;
+}
+
+.contenido.dark-mode .recomendacion-autor span {
+    color: #94a3b8;
+}
+
+.contenido.dark-mode .recomendacion-autor strong {
+    color: #38bdf8;
+}
+
+.contenido.dark-mode .recomendacion-autor {
+    border-top-color: #334155;
 }
 
 @media (max-width: 991px) {
@@ -508,7 +581,8 @@ body {
     }
 
     #diplomas,
-    #mis-intereses {
+    #mis-intereses,
+    #recomendaciones {
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -517,7 +591,8 @@ body {
     }
 
     #diplomas h2,
-    #mis-intereses h2 {
+    #mis-intereses h2,
+    #recomendaciones h2 {
         margin-bottom: 16px;
     }
 
@@ -682,7 +757,8 @@ body {
 }
 
 @media (max-width: 480px) {
-    #diplomas {
+    #diplomas,
+    #recomendaciones {
         padding: 18px 8px 24px;
     }
 
@@ -726,6 +802,7 @@ body {
     .card-formacion,
     .card-habilidad,
     .card-interes,
+    .card-recomendacion,
     .card-proyecto-info {
         padding-left: 16px;
         padding-right: 16px;
