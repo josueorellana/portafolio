@@ -673,10 +673,6 @@ body {
         max-width: 100%;
     }
 
-    .reconocimientos-carrusel .carrusel-btn {
-        display: flex;
-    }
-
     .reconocimiento-item {
         height: 300px;
     }
@@ -816,10 +812,6 @@ body {
 
     .carrusel-btn {
         display: none;
-    }
-
-    .carrusel-proyectos .carrusel-btn {
-        display: flex;
     }
 
     .carrusel-track {
