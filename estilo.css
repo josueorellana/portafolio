@@ -521,7 +521,7 @@ body {
     color: #64748b;
 }
 
-/* Recomendaciones */
+/* Recomendaciones frontend */
 .cards-recomendaciones {
     display: flex;
     flex-direction: column;
