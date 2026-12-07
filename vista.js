@@ -209,7 +209,7 @@ function cambiarIdioma(idioma) {
         el.textContent = t.intereses.cards[i];
     });
 
-    // Recomendaciones
+    // Recomendaciones frontend
     document.querySelector('#recomendaciones h2').textContent = t.recomendaciones.titulo;
     document.querySelector('.recomendacion-texto').textContent = t.recomendaciones.texto;
     document.querySelector('.recomendacion-autor strong').textContent = t.recomendaciones.autor;
