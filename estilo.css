@@ -56,6 +56,11 @@
     margin-left: -10px;
     z-index: 2;
 }
+
+.carrusel-proyectos .carrusel-btn[hidden] {
+    display: none;
+}
+
 .carrusel-proyectos {
     align-items: center;
     width: 100%;
@@ -65,9 +70,9 @@
     background: #f1f5f9;
     border-radius: 16px;
     box-shadow: 0 2px 12px rgba(30,41,59,0.07);
-    min-width: 300px;
-    max-width: 320px;
-    flex: 0 0 300px;
+    min-width: 260px;
+    max-width: 260px;
+    flex: 0 0 260px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -91,7 +96,8 @@
 }
 .card-proyecto-info h3 {
     color: #2563eb;
-    font-size: 1.1rem;
+    font-size: 1rem;
+    line-height: 1.3;
     margin-bottom: 6px;
     font-weight: 600;
 }
@@ -109,10 +115,12 @@
     border-radius: 8px;
     font-weight: 500;
 }
-.card-proyecto-info p {
+.card-proyecto .card-proyecto-info p {
     color: #334155;
-    font-size: 0.98rem;
+    font-size: 0.9rem;
+    line-height: 1.5;
     margin: 0;
+    overflow-wrap: anywhere;
 }
 
 .irGithub {
@@ -120,11 +128,13 @@
     align-self: flex-start;
     text-decoration: none;
     border-radius: 12px;
-    padding: 8px 16px;
+    padding: 7px 12px;
     background-color: #2563eb;
     color: #ffffff;
     font-weight: 600;
-    font-size: 1.1rem;
+    font-size: 0.95rem;
+    max-width: 100%;
+    text-align: center;
     transition: color 0.2s;
 }
 
@@ -196,7 +206,6 @@ body {
     border-left: 4px solid transparent;
 }
 
-.menuPrincipal ul li a:hover, 
 .menuPrincipal ul li a.active {
     color: #38bdf8;
     background-color: rgba(56, 189, 248, 0.1);
@@ -455,6 +464,63 @@ body {
     transition: transform 0.2s, box-shadow 0.2s;
 }
 
+.reconocimientos-carrusel {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    width: 100%;
+    max-width: 900px;
+    margin: 30px auto 0;
+}
+
+.reconocimientos-carrusel .carrusel-btn[hidden] {
+    display: none;
+}
+
+.reconocimientos-track {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+    overflow-x: auto;
+    scroll-behavior: smooth;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+}
+
+.reconocimientos-track::-webkit-scrollbar {
+    display: none;
+}
+
+.reconocimiento-item {
+    display: flex;
+    flex: 0 0 100%;
+    align-items: center;
+    justify-content: center;
+    height: 300px;
+    max-width: 800px;
+    background-color: #fff;
+    scroll-snap-align: start;
+}
+
+.reconocimiento-item .diplomas-imagen,
+.reconocimiento-item iframe {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.reconocimiento-item iframe {
+    border: 0;
+    background-color: #fff;
+    color-scheme: light;
+}
+
+.reconocimiento-vacio {
+    border: 2px dashed #94a3b8;
+    border-radius: 12px;
+    color: #64748b;
+}
+
 /* Recomendaciones */
 .cards-recomendaciones {
     display: flex;
@@ -580,7 +646,7 @@ body {
         scroll-padding-top: 80px;
     }
 
-    #diplomas,
+    #reconocimientos,
     #mis-intereses,
     #recomendaciones {
         display: flex;
@@ -590,7 +656,7 @@ body {
         padding-top: 24px;
     }
 
-    #diplomas h2,
+    #reconocimientos h2,
     #mis-intereses h2,
     #recomendaciones h2 {
         margin-bottom: 16px;
@@ -601,6 +667,18 @@ body {
         max-width: 100%;
         height: auto;
         display: block;
+    }
+
+    .reconocimientos-carrusel {
+        max-width: 100%;
+    }
+
+    .reconocimientos-carrusel .carrusel-btn {
+        display: flex;
+    }
+
+    .reconocimiento-item {
+        height: 300px;
     }
 
     .contenedor {
@@ -651,7 +729,6 @@ body {
         background-color: rgba(148, 163, 184, 0.08);
     }
 
-    .menuPrincipal ul li a:hover,
     .menuPrincipal ul li a.active {
         padding-left: 14px;
         border-left: none;
@@ -741,6 +818,10 @@ body {
         display: none;
     }
 
+    .carrusel-proyectos .carrusel-btn {
+        display: flex;
+    }
+
     .carrusel-track {
         overflow-x: auto;
         scroll-snap-type: x mandatory;
@@ -749,20 +830,20 @@ body {
     }
 
     .card-proyecto {
-        min-width: calc(100vw - 56px);
-        max-width: calc(100vw - 56px);
-        flex: 0 0 calc(100vw - 56px);
+        min-width: 240px;
+        max-width: 240px;
+        flex: 0 0 240px;
         scroll-snap-align: start;
     }
 }
 
 @media (max-width: 480px) {
-    #diplomas,
+    #reconocimientos,
     #recomendaciones {
         padding: 18px 8px 24px;
     }
 
-    #diplomas h2 {
+    #reconocimientos h2 {
         font-size: 1.4rem;
         line-height: 1.3;
     }
@@ -809,13 +890,17 @@ body {
     }
 
     .card-proyecto {
-        min-width: calc(100vw - 32px);
-        max-width: calc(100vw - 32px);
-        flex-basis: calc(100vw - 32px);
+        min-width: 220px;
+        max-width: 220px;
+        flex-basis: 220px;
     }
 
-    .irGithub {
-        width: 100%;
-        text-align: center;
+    .card-proyecto .card-proyecto-info p {
+        font-size: 0.85rem;
+    }
+
+    .card-proyecto .irGithub {
+        font-size: 0.85rem;
+        padding: 7px 10px;
     }
 }

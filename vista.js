@@ -66,7 +66,7 @@ const traducciones = {
             cargo: "Docente Ingeniero en UGB",
             fecha: "18 de junio de 2026"
         },
-        menu: ["Inicio", "Sobre mí", "Formación académica", "Habilidades técnicas", "Proyectos", "Diplomas", "Mis intereses", "Recomendaciones"],
+        menu: ["Inicio", "Sobre mí", "Formación académica", "Habilidades técnicas", "Proyectos", "Reconocimientos", "Mis intereses", "Recomendaciones"],
         cv: "Descargar CV",
         github: "GitHub",
         linkedin: "LinkedIn",
@@ -137,7 +137,7 @@ const traducciones = {
             cargo: "Professor Engineer at UGB",
             fecha: "June 18, 2026"
         },
-        menu: ["Home", "About me", "Academic background", "Technical skills", "Projects", "Diplomas", "My interests", "Recommendations"],
+        menu: ["Home", "About me", "Academic background", "Technical skills", "Projects", "Recognitions", "My interests", "Recommendations"],
         cv: "Download CV",
         github: "GitHub",
         linkedin: "LinkedIn",
@@ -213,7 +213,7 @@ function cambiarIdioma(idioma) {
     document.querySelector('#recomendaciones h2').textContent = t.recomendaciones.titulo;
     document.querySelector('.recomendacion-texto').textContent = t.recomendaciones.texto;
     document.querySelector('.recomendacion-autor strong').textContent = t.recomendaciones.autor;
-    document.querySelector('.recomendacion-autor span:first-child').textContent = t.recomendaciones.cargo;
+    document.querySelector('.recomendacion-autor span').textContent = t.recomendaciones.cargo;
     document.querySelector('.recomendacion-fecha').textContent = t.recomendaciones.fecha;
 
     // Footer: CV, GitHub, LinkedIn, Contacto
@@ -250,19 +250,15 @@ if (selectIdioma) {
 
 // Scroll suave y link activo dinámico
 
-const sections = document.querySelectorAll("section");
+const sections = document.querySelectorAll(".contenido .seccion");
 const navLinks = document.querySelectorAll(".nav-link");
 
-window.addEventListener("scroll", () => {
-    let current = "";
+function actualizarEnlaceActivo() {
+    let current = sections.length ? sections[0].id : "";
 
     sections.forEach(section => {
-        const sectionTop = section.offsetTop;
-        const sectionBottom = sectionTop + section.offsetHeight;
-        const scrollPos = window.scrollY + 80;
-
-        if (scrollPos >= sectionTop && scrollPos < sectionBottom) {
-            current = section.getAttribute("id");
+        if (section.getBoundingClientRect().top <= 80) {
+            current = section.id;
         }
     });
 
@@ -272,7 +268,10 @@ window.addEventListener("scroll", () => {
             link.classList.add("active");
         }
     });
-});
+}
+
+window.addEventListener("scroll", actualizarEnlaceActivo);
+actualizarEnlaceActivo();
 
 // Click en enlaces del menú - marcar como activo inmediatamente
 navLinks.forEach(link => {
@@ -302,12 +301,51 @@ const carruselTrack = document.querySelector('.carrusel-track');
 
 if (btnIzq && btnDer && carruselTrack) {
     const cardProyecto = carruselTrack.querySelector('.card-proyecto');
-    let scrollAmount = cardProyecto ? cardProyecto.offsetWidth + 30 : 320; // 30 es el gap
+    const scrollAmount = () => {
+        const gap = parseFloat(getComputedStyle(carruselTrack).columnGap) || 0;
+        return cardProyecto ? cardProyecto.offsetWidth + gap : 320;
+    };
 
     btnIzq.addEventListener('click', () => {
-        carruselTrack.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+        carruselTrack.scrollBy({ left: -scrollAmount(), behavior: 'smooth' });
     });
     btnDer.addEventListener('click', () => {
-        carruselTrack.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+        carruselTrack.scrollBy({ left: scrollAmount(), behavior: 'smooth' });
     });
+
+    const actualizarBotonesProyectos = () => {
+        const maxScroll = carruselTrack.scrollWidth - carruselTrack.clientWidth;
+        btnIzq.disabled = carruselTrack.scrollLeft <= 1;
+        btnIzq.hidden = btnIzq.disabled;
+        btnDer.disabled = carruselTrack.scrollLeft >= maxScroll - 1;
+        btnDer.hidden = btnDer.disabled;
+    };
+
+    carruselTrack.addEventListener('scroll', actualizarBotonesProyectos);
+    window.addEventListener('resize', actualizarBotonesProyectos);
+    actualizarBotonesProyectos();
+}
+
+const reconocimientosTrack = document.querySelector('.reconocimientos-track');
+const reconocimientosBtnIzq = document.querySelector('.reconocimientos-btn-izq');
+const reconocimientosBtnDer = document.querySelector('.reconocimientos-btn-der');
+
+if (reconocimientosTrack && reconocimientosBtnIzq && reconocimientosBtnDer) {
+    const actualizarBotonesReconocimientos = () => {
+        const maxScroll = reconocimientosTrack.scrollWidth - reconocimientosTrack.clientWidth;
+        reconocimientosBtnIzq.disabled = reconocimientosTrack.scrollLeft <= 1;
+        reconocimientosBtnIzq.hidden = reconocimientosBtnIzq.disabled;
+        reconocimientosBtnDer.disabled = reconocimientosTrack.scrollLeft >= maxScroll - 1;
+        reconocimientosBtnDer.hidden = reconocimientosBtnDer.disabled;
+    };
+
+    reconocimientosBtnIzq.addEventListener('click', () => {
+        reconocimientosTrack.scrollBy({ left: -reconocimientosTrack.clientWidth, behavior: 'smooth' });
+    });
+    reconocimientosBtnDer.addEventListener('click', () => {
+        reconocimientosTrack.scrollBy({ left: reconocimientosTrack.clientWidth, behavior: 'smooth' });
+    });
+    reconocimientosTrack.addEventListener('scroll', actualizarBotonesReconocimientos);
+    window.addEventListener('resize', actualizarBotonesReconocimientos);
+    actualizarBotonesReconocimientos();
 }

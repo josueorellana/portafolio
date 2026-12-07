@@ -23,7 +23,7 @@
                         <li><a href="#formacion-academica" class="nav-link">Formación académica</a></li>
                         <li><a href="#habilidades" class="nav-link">Habilidades técnicas</a></li>
                         <li><a href="#proyectos" class="nav-link">Proyectos</a></li>
-                        <li><a href="#diplomas" class="nav-link">Diplomas</a></li>
+                        <li><a href="#reconocimientos" class="nav-link">Reconocimientos</a></li>
                         <li><a href="#mis-intereses" class="nav-link">Mis intereses</a></li>
                         <li><a href="#recomendaciones" class="nav-link">Recomendaciones</a></li>
                     </ul>
@@ -129,7 +129,7 @@
             <section id="proyectos" class="seccion">
                 <h2>Proyectos</h2>
                 <div class="carrusel-proyectos">
-                    <button class="carrusel-btn carrusel-btn-izq">
+                    <button class="carrusel-btn carrusel-btn-izq" type="button" disabled hidden>
                         <img src="imagen/izquierda.png" alt="Izquierda" class="icono-flecha-izq">
                     </button>
                     <div class="carrusel-track">
@@ -167,15 +167,36 @@
                             </div>
                         </div>
                     </div>
-                    <button class="carrusel-btn carrusel-btn-der">
+                    <button class="carrusel-btn carrusel-btn-der" type="button" disabled hidden>
                         <img src="imagen/derecha.png" alt="Derecha" class="icono-flecha-der">
                     </button>
                 </div>
             </section>
 
-            <section id="diplomas" class="seccion">
-                <h2>Diplomas.</h2>
-                <img src="imagen/DIPLOMA-FINAL-23.png" alt="Diplomas" class="diplomas-imagen">
+            <section id="reconocimientos" class="seccion">
+                <h2>Reconocimientos.</h2>
+                <div class="reconocimientos-carrusel">
+                    <button class="carrusel-btn reconocimientos-btn-izq" type="button" aria-label="Mostrar reconocimiento anterior" disabled hidden>
+                        <img src="imagen/izquierda.png" alt="">
+                    </button>
+                    <div class="reconocimientos-track">
+                        <div class="reconocimiento-item">
+                            <img src="imagen/Diplomas/DIPLOMA-FINAL-23.png" alt="Diploma de reconocimiento" class="diplomas-imagen">
+                        </div>
+                        <div class="reconocimiento-item">
+                            <img src="imagen/Diplomas/3er_lugar_impacto_social.png" alt="Diploma de reconocimiento" class="diplomas-imagen">
+                        </div>
+                        <div class="reconocimiento-item">
+                            <img src="imagen/Diplomas/136_Josue_David_Morales_Orellana.png" alt="Diploma de reconocimiento" class="diplomas-imagen">
+                        </div>
+                        <div class="reconocimiento-item">
+                            <img src="imagen/Diplomas/Certificado_Josu_Orellana.png" alt="Diploma de reconocimiento" class="diplomas-imagen">
+                        </div>
+                    </div>
+                    <button class="carrusel-btn reconocimientos-btn-der" type="button" aria-label="Mostrar siguiente reconocimiento" disabled hidden>
+                        <img src="imagen/derecha.png" alt="">
+                    </button>
+                </div>
             </section>
 
             <section id="mis-intereses" class="seccion">
